@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
-	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"name": "obsidian-echo",
+	"version": "0.1.0",
+	"description": "Leave comments on your past writings - a dialogue with your former self across time.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {

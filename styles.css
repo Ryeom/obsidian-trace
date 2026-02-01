@@ -1,8 +1,252 @@
-/*
+/* Echo Plugin Styles */
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+/* 기본 callout 스타일 재정의 */
+.callout[data-callout="echo"],
+.callout[data-callout="echo-chat"] {
+	background: transparent;
+	border: none;
+	padding: 0;
+	margin: 0.5rem 0;
+}
 
-If your plugin does not need CSS, delete this file.
+.callout[data-callout="echo"] .callout-title,
+.callout[data-callout="echo-chat"] .callout-title {
+	display: none;
+}
 
-*/
+/* Echo 컨테이너 공통 */
+.echo-container {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	max-width: 100%;
+}
+
+/* Echo 헤더 (아바타 + 이름 + 날짜) */
+.echo-header {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.echo-avatar {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 0.875rem;
+	flex-shrink: 0;
+}
+
+.echo-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+}
+
+.echo-name {
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: var(--text-normal);
+}
+
+.echo-date {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+/* Echo 콘텐츠 */
+.echo-content {
+	padding: 0.75rem 1rem;
+	border-radius: 0.5rem;
+	background-color: var(--background-secondary);
+}
+
+.echo-content p {
+	margin: 0;
+}
+
+.echo-content p + p {
+	margin-top: 0.5rem;
+}
+
+/* ==================== */
+/* 로그형 (타임라인)     */
+/* ==================== */
+
+.echo-echo {
+	position: relative;
+	padding-left: 1rem;
+	border-left: 2px solid var(--interactive-accent);
+}
+
+.echo-echo .echo-header {
+	position: relative;
+}
+
+.echo-echo .echo-header::before {
+	content: '';
+	position: absolute;
+	left: -1.35rem;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+}
+
+.echo-echo .echo-avatar {
+	width: 28px;
+	height: 28px;
+	font-size: 0.75rem;
+}
+
+.echo-echo .echo-content {
+	margin-left: 2.25rem;
+	background-color: var(--background-secondary);
+}
+
+/* ==================== */
+/* 대화형 (말풍선)       */
+/* ==================== */
+
+.echo-echo-chat {
+	display: flex;
+	flex-direction: column;
+}
+
+.echo-echo-chat .echo-content {
+	max-width: 80%;
+	position: relative;
+}
+
+/* 왼쪽 (상대방) */
+.echo-chat-left {
+	align-items: flex-start;
+}
+
+.echo-chat-left .echo-header {
+	flex-direction: row;
+}
+
+.echo-chat-left .echo-content {
+	background-color: var(--background-secondary);
+	border-radius: 0.25rem 1rem 1rem 1rem;
+	margin-left: 2.5rem;
+}
+
+.echo-chat-left .echo-avatar {
+	background-color: var(--text-muted);
+}
+
+/* 오른쪽 (나) */
+.echo-chat-right {
+	align-items: flex-end;
+}
+
+.echo-chat-right .echo-header {
+	flex-direction: row-reverse;
+}
+
+.echo-chat-right .echo-meta {
+	align-items: flex-end;
+}
+
+.echo-chat-right .echo-content {
+	background-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-radius: 1rem 0.25rem 1rem 1rem;
+	margin-right: 2.5rem;
+}
+
+.echo-chat-right .echo-content a {
+	color: var(--text-on-accent);
+	text-decoration: underline;
+}
+
+.echo-chat-right .echo-avatar {
+	background-color: var(--interactive-accent);
+}
+
+/* ==================== */
+/* 다크/라이트 모드 조정  */
+/* ==================== */
+
+.theme-dark .echo-echo {
+	border-left-color: var(--interactive-accent);
+}
+
+.theme-dark .echo-echo .echo-header::before {
+	background-color: var(--interactive-accent);
+}
+
+/* ==================== */
+/* 설정 페이지 스타일    */
+/* ==================== */
+
+.echo-profiles-container {
+	margin-bottom: 1rem;
+}
+
+.echo-profiles-container .setting-item {
+	border-top: 1px solid var(--background-modifier-border);
+	padding-top: 0.75rem;
+}
+
+.echo-profiles-container .setting-item:first-child {
+	border-top: none;
+	padding-top: 0;
+}
+
+/* ==================== */
+/* 이미지 서제스트       */
+/* ==================== */
+
+.echo-image-suggestion-container {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.25rem 0;
+}
+
+.echo-image-preview {
+	width: 32px;
+	height: 32px;
+	border-radius: 4px;
+	overflow: hidden;
+	flex-shrink: 0;
+	background-color: var(--background-secondary);
+}
+
+.echo-image-preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.echo-image-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.echo-image-name {
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.echo-image-path {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
